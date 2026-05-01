@@ -68,7 +68,11 @@ def _build_body(length: float, has_male_distal: bool) -> bd.Part:
     if has_male_distal:
         body_end_z = length - p.H_PHALANX / 2.0 + _BODY_OVERLAP_Z
     else:
-        body_end_z = length
+        # Fingertip case: body extends slightly past z = L so the
+        # half-ellipsoid cap (centered at z = L) has volumetric overlap
+        # for a clean Boolean union. Same OCCT knife-edge avoidance as
+        # the body↔yoke / body↔tab overlap on non-fingertip phalanges.
+        body_end_z = length + _BODY_OVERLAP_Z
 
     if body_end_z - body_start_z < 0.05:
         raise ValueError(

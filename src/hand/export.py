@@ -14,6 +14,7 @@ import build123d as bd
 
 from .parts.pin import build_pin
 from .parts.phalanx import build_middle_middle_phalanx
+from .parts.fingertip import build_middle_distal_fingertip
 
 
 # Resolve the project root (parent of ``src/``) and locate ``out/`` next to it.
@@ -24,6 +25,7 @@ OUT_DIR = _PROJECT_ROOT / "out"
 PARTS: dict[str, Callable[[], bd.Part]] = {
     "pin": build_pin,
     "phalanx_middle_middle": build_middle_middle_phalanx,
+    "fingertip_middle_distal": build_middle_distal_fingertip,
 }
 
 
