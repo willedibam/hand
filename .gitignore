@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.pytest_cache/
+
+# STEP files are tracked deliberately so the Windows machine can pull them
+# for SolidWorks import (Mac is the only place build123d generates them).
+# See LIMITATIONS.md → "Workflow deviation: STEP files committed".
+# out/*.step
+out/*.glb
+
+# SolidWorks binaries (saved by the user on Windows after applying mates).
+# These are user artefacts, not pipeline outputs — keep out of git.
+*.SLDPRT
+*.SLDASM
+~$*
