@@ -32,7 +32,7 @@ make clean    # delete out/*.step
 |---|---|---|
 | 1 | `params.py`, `anatomy.py` | done |
 | 2 | `parts/pin.py` + `out/pin.step` | done |
-| 3 | `parts/phalanx.py` | pending |
+| 3 | `parts/phalanx.py` + `out/phalanx_middle_middle.step` | canonical instance done; remaining 7 instances pending |
 | 4 | `parts/fingertip.py` | pending |
 | 5 | `parts/thumb_phalanx.py` | pending |
 | 6 | `parts/palm.py` | pending |

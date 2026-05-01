@@ -69,6 +69,27 @@ Python build pipeline. Updated incrementally as the build progresses.
   in cross-section but only 9.13 mm long (hinge-to-hinge) — wider than
   it is long. Confirmed acceptable; do not change the cross-section.
 
+## OCCT BREP workarounds
+
+- **Phalanx body-yoke / body-tab overlap (0.5 mm).** OCCT's Boolean
+  union on knife-edge contact (where two solids touch on a single line
+  or point of zero overlap volume) produces inverted normals — the
+  fused solid's volume comes out negative and the geometry is
+  effectively lost. Fix: `_BODY_OVERLAP_Z = 0.5` mm in
+  ``parts/phalanx.py``; the body extends 0.5 mm into the yoke and tab
+  z-ranges so the unions have real volumetric overlap. Cost: 0.5 mm of
+  body intrudes into the previous part's male-tab swing volume — only
+  matters at flexion angles approaching 90°, and is harmless at the
+  0–90° ROM enforced by SolidWorks limit-angle mates per spec §6.
+- **`bd.add` of sub-parts must happen outside `BuildPart` context.**
+  build123d primitives (`Cylinder`, `Box`, `RectangleRounded`)
+  auto-add to the active builder when constructed. A helper that
+  builds geometry with `Location * bd.Cylinder(...)` returns the
+  located version, but the original at the construction point has
+  already been added to whatever `BuildPart` is active. Pre-build
+  every sub-part outside the assembly's `BuildPart` and pass the
+  result via `bd.add(part)`. See ``parts/phalanx.py`` build_phalanx.
+
 ## Workflow deviation: STEP files committed to git
 
 Handoff 1 §iteration discipline says "do not commit STEP files except as
